@@ -1,43 +1,104 @@
-# Astro Starter Kit: Minimal
+# Book Bites
+
+A small book review site built with [Astro](https://astro.build). Reviews are written in Markdown, loaded through a typed content collection, and rendered as static pages, with a React island for the interactive bits and one server-rendered page that pulls data from an external API.
+
+## Features
+
+- **Content collections** – book reviews live in `src/content/markdown/*.md` and are validated with a Zod schema (`title`, `author`, `rating`, `summary`)
+- **Static book pages** – `/books/[id]` is generated at build time with `getStaticPaths`
+- **React island** – a `Likes` counter hydrated with `client:visible`
+- **On-demand rendering** – `/products` opts out of prerendering and fetches from [DummyJSON](https://dummyjson.com) on each request
+- **Tailwind CSS v4** via the Vite plugin, with [Lucide](https://lucide.dev) icons
+- **Vercel adapter** for deployment
+
+## Tech stack
+
+| Area | Tool |
+| :-- | :-- |
+| Framework | Astro 7 |
+| UI islands | React 19 |
+| Styling | Tailwind CSS 4 |
+| Icons | `@lucide/astro`, `lucide-react` |
+| Hosting | Vercel (`@astrojs/vercel`) |
+
+## Routes
+
+| Route | Rendering | Description |
+| :-- | :-- | :-- |
+| `/` | Static | Home |
+| `/about` | Static | About |
+| `/books` | Static | List of all book reviews |
+| `/books/[id]` | Static | A single review, e.g. `/books/the-name-of-the-wind` |
+| `/products` | Server | Product titles fetched from DummyJSON |
+
+## Getting started
+
+Requires Node.js `>=22.23.4`.
 
 ```sh
-npm create astro@latest -- --template minimal
+git clone https://github.com/pavanKumarKR2000/astro-bookbite.git
+cd astro-bookbite
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The dev server runs at `http://localhost:4321`.
 
-## 🚀 Project Structure
+## Commands
 
-Inside of your Astro project, you'll see the following folders and files:
+| Command | Action |
+| :-- | :-- |
+| `npm run dev` | Start the local dev server |
+| `npm run build` | Build the production site |
+| `npm run preview` | Preview the build locally |
+| `npm run astro ...` | Run Astro CLI commands such as `astro add` or `astro check` |
+
+## Project structure
 
 ```text
 /
-├── public/
+├── public/                  # favicons
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── components/
+│   │   ├── BookCard.astro   # card used in the book list
+│   │   ├── Likes.tsx        # React like counter
+│   │   └── Navigation.astro # header and nav links
+│   ├── content/
+│   │   ├── markdown/        # book reviews (one .md per book)
+│   │   └── books.json       # earlier JSON data source, no longer loaded
+│   ├── layouts/
+│   │   └── NavLayout.astro
+│   ├── pages/
+│   │   ├── index.astro
+│   │   ├── about.astro
+│   │   ├── books/
+│   │   │   ├── index.astro
+│   │   │   └── [id].astro
+│   │   └── products/
+│   │       └── index.astro
+│   ├── styles/
+│   └── content.config.ts    # collection definition and schema
+├── astro.config.mjs
 └── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Adding a book
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Create a new Markdown file in `src/content/markdown/`. The file name becomes the URL slug.
 
-Any static assets, like images, can be placed in the `public/` directory.
+```md
+---
+title: The Final Empire
+author: Brandon Sanderson
+rating: 7
+summary: A one-line summary shown on the book card.
+---
 
-## 🧞 Commands
+Your review goes here.
+```
 
-All commands are run from the root of the project, from a terminal:
+The build fails if any frontmatter field is missing or has the wrong type.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Deployment
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The project is configured with the Vercel adapter, so importing the repo into Vercel works without extra setup. The `/products` page runs as a serverless function; everything else is served as static HTML.
