@@ -1,0 +1,49 @@
+---
+const links = [
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Books", href: "/books" },
+  { name: "Products", href: "/products" },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+console.log("pathname", Astro.url.pathname);
+---
+
+<header class="flex items-center justify-between p-2">
+  <a href="/" class="text-2xl font-bold text-black">
+    Book Bites
+  </a>
+  <nav class="flex items-center gap-4">
+    {links.map((link) => (
+      <a
+        href={link.href}
+        class:list={{
+          active: currentPath === link.href,
+        }}
+        aria-current={currentPath === link.href ? "page" : undefined}
+      >
+        {link.name}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  nav {
+    display: flex;
+    gap: 30px;
+    padding: 20px;
+  }
+
+  a {
+    color: #666;
+    text-decoration: none;
+  }
+
+  a.active {
+    color: blue;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+</style>

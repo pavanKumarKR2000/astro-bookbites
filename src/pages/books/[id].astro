@@ -1,0 +1,25 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
+import NavLayout from "../../layouts/NavLayout.astro";
+import { render } from "astro:content";
+import { ChevronsLeft } from "@lucide/astro";
+import Likes from "../../components/Likes";
+
+export const getStaticPaths = async () => {
+  const books = await getCollection("books");
+
+  return books.map((book) => ({ params: { id: book.id }, props: { book } }));
+};
+
+const { book } = Astro.props;
+const { Content } = await render(book);
+---
+
+<NavLayout>
+  <a href="/books" class="mb-6 flex items-center gap-1 w-fit border p-1">
+    <ChevronsLeft />
+  </a>
+  <Content />
+  <Likes client:visible />
+</NavLayout>

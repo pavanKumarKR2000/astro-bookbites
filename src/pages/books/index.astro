@@ -1,0 +1,31 @@
+---
+import { getCollection } from "astro:content";
+import BookCard from "../../components/BookCard.astro";
+import NavLayout from "../../layouts/NavLayout.astro";
+
+interface Book {
+  title: string;
+  author: string;
+}
+
+// const books: Book[] = [
+//   { title: "The Name of The Wind", author: "Patrick Rothfuss" },
+//   { title: "The Final Empire", author: "Brandon Sanderson" },
+//   { title: "The Blade Itself", author: "Joe Abercrombie" },
+//   { title: "The Will of the Many", author: "James Islington" },
+// ];
+
+const books = await getCollection("books");
+---
+
+<NavLayout>
+  <div class="space-y-4">
+    <h2>Books</h2>
+    <ul class="space-y-4">
+      {books.map((book) => (
+        <BookCard book={book} />
+      ))}
+    </ul>
+    {!books.length && <p>No books to show.</p>}
+  </div>
+</NavLayout>

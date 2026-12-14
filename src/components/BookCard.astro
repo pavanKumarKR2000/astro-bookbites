@@ -1,0 +1,22 @@
+---
+import { TrendingUp } from "@lucide/astro";
+import type { CollectionEntry } from "astro:content";
+interface Props {
+  book: CollectionEntry<"books">;
+}
+
+const { book } = Astro.props;
+---
+
+<li class="space-y-1 border border-l-10 p-2">
+  <div class="flex items-center gap-4">
+    <h2 class="text-lg font-medium">{book.data.title}</h2>
+    <p class="border py-0.5 px-1 text-sm">{book.data.rating}/10</p>
+  </div>
+  <p class="text-gray-500 text-md">by {book.data.author}</p>
+  <p>{book.data.summary}</p>
+  <a href={`/books/${book.id}`} class="text-blue-600 flex items-center gap-1">
+    Read Review
+    <TrendingUp class="size-5" />
+  </a>
+</li>
